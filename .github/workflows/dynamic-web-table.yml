@@ -1,0 +1,32 @@
+name: Dynamic web table
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Install Chromium
+        run: mvn -B exec:java -Dexec.mainClass=com.microsoft.playwright.CLI "-Dexec.args=install --with-deps chromium"
+      - name: Run Cucumber scenarios
+        run: mvn -B -Dui.headless=true test
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-test-results
+          path: |
+            target/cucumber.html
+            target/surefire-reports/
+            target/logs/
