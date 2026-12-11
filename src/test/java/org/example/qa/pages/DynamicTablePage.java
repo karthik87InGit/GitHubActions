@@ -36,6 +36,7 @@ public final class DynamicTablePage {
         if (!cpu.matches("\\d+(?:\\.\\d+)?%")) {
             throw new AssertionError("Expected Chrome CPU to be a percentage, got: " + cpu);
         }
+        LOG.info("Chrome CPU value from the table: {}", cpu);
         assertThat(page.getByText("Chrome CPU:")).hasText("Chrome CPU: " + cpu);
     }
 }
